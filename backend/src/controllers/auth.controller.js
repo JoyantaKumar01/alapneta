@@ -21,7 +21,6 @@ export async function signup(req, res) {
     }
 
     const existingUser = await User.findOne({ email });
-    console.log("DEBUG SIGNUP:", { email, existingUser: existingUser?._id }); //new add
     if (existingUser) {
       return res.status(400).json({ message: "Email already exists, please use a diffrent one" });
     }
